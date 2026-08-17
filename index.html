@@ -1,0 +1,223 @@
+<!--
+  ============================================================
+  Proyecto Final: E-commerce con FakeStore API + Bulma CSS
+  Archivo: index.html
+  ============================================================
+  Estructura del documento (Componentes 1, 4, 5, 7, 8 y 9).
+  Toda la lógica vive en js/app.js y todos los estilos propios
+  en css/styles.css: aquí no hay JavaScript ni CSS embebido.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <!-- PASO 1 — El <head> completo (Componente 1) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Fuerza el tema claro (más sobre esto en el Paso 5) -->
+  <meta name="color-scheme" content="light" />
+  <title>AstroShop — Tu tienda online</title>
+  <!-- Bulma CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css" />
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <!-- Iconos -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+  <!-- Nuestros propios estilos: SIEMPRE después de Bulma -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+</head>
+<body>
+
+  <!-- ============================================================
+       COMPONENTE 4 — NAVBAR
+       Barra fija con logo, buscador y botón de carrito. En
+       pantallas < 1024px se colapsa tras el botón hamburguesa.
+       ============================================================ -->
+
+  <!-- PASO 9 — La navbar y el logo -->
+  <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <a class="navbar-item" href="#">
+          <span class="icon-text">
+            <span class="icon has-text-primary"><i class="fas fa-bag-shopping"></i></span>
+            <span class="has-text-weight-bold is-size-4 ml-2 brand-name">AstroShop</span>
+          </span>
+        </a>
+
+        <!-- PASO 10 — El botón hamburguesa -->
+        <a role="button" class="navbar-burger" id="navbarBurger" aria-label="menu"
+          aria-expanded="false" data-target="navbarMenu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- PASO 11 — El menú y el buscador -->
+      <div class="navbar-menu" id="navbarMenu">
+        <div class="navbar-end">
+          <div class="navbar-item">
+            <div class="control has-icons-left">
+              <input class="input" type="text" id="searchInput" placeholder="Buscar productos..." />
+              <span class="icon is-left"><i class="fas fa-search"></i></span>
+            </div>
+          </div>
+
+          <!-- PASO 12 — El botón del carrito y cierre de la navbar -->
+          <div class="navbar-item">
+            <button class="button btn-cart-nav" id="btnOpenCart">
+              <span class="icon"><i class="fas fa-cart-shopping"></i></span>
+              <span>Carrito</span>
+              <span class="tag is-rounded is-danger ml-2" id="cartCount">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       COMPONENTE 5 — HERO
+       ============================================================ -->
+
+  <!-- PASO 18 — Sección hero -->
+  <section class="hero is-medium hero-gradient">
+    <div class="hero-body">
+      <div class="container has-text-centered">
+        <p class="title is-2 has-text-white hero-title">
+          Todo lo que buscas, a un clic de distancia
+        </p>
+        <p class="subtitle is-5 has-text-white-ter mt-3">
+          Envío gratis en compras mayores a $50 · Devoluciones sin costo · Pago 100% seguro
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMPONENTE 7 — GRID DE PRODUCTOS Y FILTRO
+       ============================================================ -->
+
+  <!-- PASO 26 — Encabezado y filtro -->
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="columns is-variable is-6">
+          <div class="column is-8">
+            <div class="level mb-5">
+              <div class="level-left">
+                <h2 class="title is-4">Nuestros productos</h2>
+              </div>
+              <div class="level-right">
+                <div class="select">
+                  <select id="categoryFilter">
+                    <option value="all">Todas las categorías</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 27 — Contenedor del grid -->
+            <div id="productsGrid" class="columns is-multiline">
+              <!-- El JS inyecta aquí los skeletons y luego los productos -->
+            </div>
+          </div>
+
+          <!-- ============================================================
+               COMPONENTE 8 — PANEL DEL CARRITO
+               ============================================================ -->
+
+          <!-- PASO 33 — El panel y su encabezado -->
+          <aside class="column is-4">
+            <div class="box cart-panel" id="cartPanel">
+              <div class="level mb-3">
+                <div class="level-left">
+                  <h3 class="title is-5 mb-0">
+                    <span class="icon"><i class="fas fa-cart-shopping"></i></span>
+                    Tu carrito
+                  </h3>
+                </div>
+                <div class="level-right">
+                  <button class="delete is-hidden-desktop" id="btnCloseCart"
+                    aria-label="Cerrar carrito"></button>
+                </div>
+              </div>
+
+              <!-- PASO 34 — Estado vacío del carrito -->
+              <div id="cartItems">
+                <div class="has-text-centered py-6" id="cartEmptyState">
+                  <span class="icon is-large has-text-grey-lighter"><i
+                      class="fas fa-cart-shopping fa-2x"></i></span>
+                  <p class="has-text-grey mt-3">Tu carrito está vacío</p>
+                  <p class="is-size-7 has-text-grey-light">¡Agrega productos para verlos aquí!</p>
+                </div>
+              </div>
+              <hr />
+
+              <!-- PASO 35 — Subtotal, ISV y total -->
+              <div class="level mb-1">
+                <div class="level-left"><span class="has-text-grey is-size-7">Subtotal</span></div>
+                <div class="level-right"><span id="cartSubtotal" class="is-size-7">$0.00</span></div>
+              </div>
+              <div class="level mb-3">
+                <div class="level-left"><span class="has-text-grey is-size-7">ISV (15%)</span></div>
+                <div class="level-right"><span id="cartISV" class="is-size-7">$0.00</span></div>
+              </div>
+              <hr class="my-2" />
+              <div class="level mb-3">
+                <div class="level-left"><span class="has-text-weight-semibold">Total</span></div>
+                <div class="level-right">
+                  <span id="cartTotal" class="title is-4 cart-total">$0.00</span>
+                </div>
+              </div>
+
+              <!-- PASO 36 — Botones y cierre del panel -->
+              <button class="button is-fullwidth mb-2 btn-checkout" id="btnCheckout">
+                <span class="icon"><i class="fas fa-lock"></i></span>
+                <span>Finalizar compra</span>
+              </button>
+              <button class="button is-fullwidth is-light is-danger is-small" id="btnClearCart">
+                Vaciar carrito
+              </button>
+            </div>
+
+            <!-- PASO 37 — Fondo oscuro del carrito deslizable
+                 (cierra aside, columns, container, section, main) -->
+            <div id="cartOverlay" class="cart-overlay"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       COMPONENTE 9 — FOOTER Y NOTIFICACIONES
+       ============================================================ -->
+
+  <!-- PASO 54 — Footer -->
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p>
+        <strong>AstroShop</strong> — Tienda demo construida con Bulma CSS + FakeStore API
+        · Datos de <a href="https://fakestoreapi.com" target="_blank"
+          rel="noopener">fakestoreapi.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- PASO 55 — Contenedor de notificaciones -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- PASO 2 (continuación) — Conecta tu JavaScript aquí.
+       Va al final del <body> para que todo el HTML ya exista
+       cuando el script se ejecute. -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>

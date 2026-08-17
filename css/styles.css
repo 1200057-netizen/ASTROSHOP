@@ -1,0 +1,480 @@
+/*
+  ============================================================
+  Proyecto Final: E-commerce con FakeStore API + Bulma CSS
+  Archivo: css/styles.css
+  ============================================================
+  Estilos propios del proyecto. Se cargan SIEMPRE después de
+  Bulma para poder sobreescribir sus reglas (ver Paso 1).
+*/
+
+
+/* ============================================================
+   COMPONENTE 2 — FUNDAMENTOS VISUALES
+   ============================================================ */
+
+/* PASO 3 — Paleta de colores (:root)
+   Variables reutilizables: colores de marca, sombras y
+   --navbar-height, que el JS del Componente 4 recalcula. */
+:root {
+  color-scheme: light;
+  --navbar-height: 3.25rem;
+  --color-primario: #6c5ce7;
+  --color-primario-oscuro: #5546d1;
+  --color-acento: #00d2a0;
+  --color-precio: #ff5252;
+  --color-fondo: #f7f7fb;
+  --color-texto: #2d2d3a;
+  --sombra-suave: 0 4px 20px rgba(31, 31, 51, 0.08);
+  --sombra-hover: 0 12px 32px rgba(31, 31, 51, 0.16);
+}
+
+
+/* PASO 4 — Estilos base de <body>
+   padding-top deja espacio para la navbar fija. */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  padding-top: var(--navbar-height);
+}
+
+/* Se activa por JS mientras el carrito deslizable está abierto */
+body.no-scroll {
+  overflow: hidden;
+}
+
+
+/* PASO 5 — Arreglar el modo oscuro automático de Bulma
+   Bulma trae un tema oscuro que se activa si el sistema
+   operativo del visitante está en modo oscuro. Sin este
+   bloque, el buscador, el <select> y el panel del carrito
+   se verían con fondo negro. */
+.select select,
+.input,
+.textarea,
+.box {
+  background-color: white;
+  color: var(--color-texto);
+  border-color: #dbdbdb;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #9a9a9a;
+  opacity: 1;
+}
+
+
+/* PASO 6 — Color de los títulos
+   Poppins para todos los títulos + protección del mismo bug
+   de modo oscuro. */
+h1, h2, h3, .title {
+  font-family: "Poppins", sans-serif;
+  color: var(--color-texto);
+}
+
+
+/* ============================================================
+   COMPONENTE 4 — NAVBAR
+   ============================================================ */
+
+/* PASO 13 — Navbar base, marca y hover */
+.navbar {
+  background-color: white;
+  box-shadow: var(--sombra-suave);
+}
+
+.brand-name {
+  color: var(--color-primario);
+}
+
+/* El hover por defecto de .navbar-item de Bulma se ve negro
+   (mismo bug del Paso 5). Le damos un hover propio y sutil. */
+.navbar-item:hover,
+.navbar-item:focus {
+  background-color: var(--color-fondo);
+  color: inherit;
+}
+
+
+/* PASO 14 — Botón hamburguesa y menú móvil */
+.navbar-burger {
+  color: var(--color-texto);
+}
+
+.navbar-burger:hover {
+  background-color: var(--color-fondo);
+}
+
+.navbar-burger span {
+  background-color: currentColor;
+}
+
+@media screen and (max-width: 1023px) {
+  .navbar-menu {
+    background-color: white;
+    box-shadow: var(--sombra-suave);
+  }
+}
+
+
+/* PASO 15 — Botón "Carrito" */
+.btn-cart-nav {
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+}
+
+.btn-cart-nav:hover {
+  background-color: var(--color-primario-oscuro);
+  color: white;
+}
+
+
+/* ============================================================
+   COMPONENTE 5 — HERO
+   ============================================================ */
+
+/* PASO 19 — Degradado de marca
+   (No necesita margin-top: el espacio para la navbar ya lo da
+   el padding-top del body, Paso 4.) */
+.hero-gradient {
+  background: linear-gradient(135deg, var(--color-primario), #a29bfe);
+}
+
+
+/* ============================================================
+   COMPONENTE 6 — TARJETA DE PRODUCTO
+   ============================================================ */
+
+/* PASO 21 — Contenedor, hover e imagen
+   La tarjeta "flota" al pasar el mouse: micro-feedback. */
+.product-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-hover);
+}
+
+.product-card .card-image img {
+  object-fit: contain;
+  padding: 1.5rem;
+}
+
+
+/* PASO 22 — Badge, título y rating
+   -webkit-line-clamp: 2 corta el título a 2 líneas máximo,
+   así todas las tarjetas quedan parejas. */
+.category-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(108, 92, 231, 0.9);
+  color: white;
+  text-transform: capitalize;
+  font-size: 0.7rem;
+}
+
+.product-card .card-image {
+  position: relative;
+}
+
+.product-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.3rem 0;
+}
+
+.stars {
+  color: #ffb400;
+  font-size: 0.75rem;
+}
+
+/* Las estrellas vacías usan .far (contorno) en gris */
+.stars .far {
+  color: #e0e0e0;
+}
+
+
+/* PASO 23 — Precio y botón
+   margin-top: auto empuja el precio al fondo de la tarjeta,
+   alineando todas las tarjetas de una fila. */
+.product-card .card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.price {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--color-precio);
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.btn-agregar {
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+}
+
+.btn-agregar:hover {
+  background-color: var(--color-primario-oscuro);
+  color: white;
+}
+
+
+/* ============================================================
+   COMPONENTE 7 — GRID DE PRODUCTOS
+   (el grid en sí no necesita CSS propio: Bulma ya reparte las
+   columnas; solo hace falta el estado de carga)
+   ============================================================ */
+
+/* PASO 27.1 — Skeleton loader (estado de carga)
+   El "esqueleto" animado que se muestra mientras esperamos la
+   respuesta de la API (lo genera mostrarSkeletons()). */
+.skeleton-card {
+  background: white;
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.skeleton-block {
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+
+/* ============================================================
+   COMPONENTE 8 — PANEL DEL CARRITO
+   ============================================================ */
+
+/* PASO 38 — Panel base (sticky en escritorio)
+   position: sticky hace que el panel siga al usuario mientras
+   hace scroll por los productos. */
+.cart-panel {
+  position: sticky;
+  top: 4.5rem;
+  border-radius: 16px;
+  background-color: white;
+  color: var(--color-texto);
+  box-shadow: var(--sombra-suave);
+}
+
+
+/* PASO 39 — El carrito como panel deslizable en móvil
+   En Bulma las .columns se apilan en pantallas angostas, así
+   que un carrito sticky normal quedaría al final de la página.
+   Por eso en móvil pasa a position: fixed y vive fuera de la
+   pantalla hasta que se le agrega la clase is-active.
+   display: contents en el <aside> evita el hueco vacío. */
+@media screen and (max-width: 1023px) {
+  aside.column {
+    display: contents;
+  }
+
+  .cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(85vw, 340px);
+    border-radius: 0;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1001;
+    box-shadow: -8px 0 24px rgba(31, 31, 51, 0.2);
+  }
+
+  .cart-panel.is-active {
+    transform: translateX(0);
+  }
+}
+
+
+/* PASO 40 — El fondo oscuro (overlay)
+   Existe siempre en el DOM pero es invisible e "intraspasable";
+   solo se activa dentro de la media query de móvil. */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+@media screen and (max-width: 1023px) {
+  .cart-overlay.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+
+/* PASO 41 — Total y botón de compra */
+.cart-total {
+  color: var(--color-primario);
+}
+
+.btn-checkout {
+  background-color: var(--color-acento);
+  color: white;
+  border: none;
+}
+
+.btn-checkout:hover {
+  filter: brightness(0.95);
+  color: white;
+}
+
+
+/* PASO 42 — Cada item del carrito
+   grid-template-columns reparte el espacio en 4 columnas:
+   imagen, info (lo que sobra), subtotal y botón eliminar. */
+.cart-item {
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: #f7f7fb;
+  border-radius: 6px;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.item-name {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* PASO 43 — Controles de cantidad */
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.qty-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #dbdbdb;
+  background: white;
+  color: var(--color-texto);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.qty-btn:hover {
+  background-color: var(--color-fondo);
+  border-color: var(--color-primario);
+}
+
+.qty-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 1.2em;
+  text-align: center;
+}
+
+
+/* ============================================================
+   COMPONENTE 9 — FOOTER Y NOTIFICACIONES
+   ============================================================ */
+
+/* PASO 56 — Footer claro
+   Mismo bug del Paso 5: el .footer de Bulma también hereda su
+   tema oscuro automático si no lo sobreescribes. */
+.footer {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.footer strong {
+  color: var(--color-texto);
+}
+
+.footer a {
+  color: var(--color-primario);
+}
+
+
+/* PASO 57 — Estilo de las notificaciones */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  min-width: 260px;
+  box-shadow: var(--sombra-hover);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
